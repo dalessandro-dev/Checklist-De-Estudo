@@ -1,0 +1,23 @@
+::backdrop {
+    background-color: #504D4D;
+    opacity: 0.85;
+}
+
+.dialog {
+    background-color: #1E1E1E;
+    width: 400px;
+    border-radius: 16px;
+    border: none;
+}
+
+.close-button {
+    background-color: transparent;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-right: 0;
+}
+
+.close-button-wrapper {
+    text-align: right;
+}

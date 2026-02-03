@@ -1,56 +1,39 @@
-import { ChecklistsWrapper } from "./components/ChecklistsWrapper"
-import { Container } from "./components/Container"
-import { FabButton } from "./components/FabButton"
-import { Footer } from "./components/Footer"
-import { Header } from "./components/Header"
-import { Heading } from "./components/Heading"
-import { IconPlus, IconSchool } from "./components/icons"
-import { SubHeading } from "./components/SubHeading"
-import { ToDoItem } from "./components/ToDoItem"
-import { ToDoList } from "./components/ToDoList"
-
-const todos = [
-  {
-    id: 1,
-    description: "JSX e componentes",
-    completed: false,
-    createdAt: "2022-10-31"
-  },
-  {
-    id: 2,
-    description: "Props, state e hooks",
-    completed: false,
-    createdAt: "2022-10-31"
-  },
-  {
-    id: 3,
-    description: "Ciclo de vida dos componentes",
-    completed: false,
-    createdAt: "2022-10-31"
-  },
-  {
-    id: 4,
-    description: "Testes unitários com Jest",
-    completed: false,
-    createdAt: "2022-10-31"
-  }
-]
-const completed = [
-  {
-    id: 5,
-    description: "Controle de inputs e formulários controlados",
-    completed: true,
-    createdAt: "2022-10-31"
-  },
-  {
-    id: 6,
-    description: "Rotas dinâmicas",
-    completed: true,
-    createdAt: "2022-10-31"
-  }
-]
+import { use } from "react";
+import { ChecklistsWrapper } from "./components/ChecklistsWrapper";
+import { Container } from "./components/Container";
+import { Dialog } from "./components/Dialog";
+import { FabButton } from "./components/FabButton";
+import { Footer } from "./components/Footer";
+import { Header } from "./components/Header";
+import { Heading } from "./components/Heading";
+import { IconPlus, IconSchool } from "./components/icons";
+import { Form } from "./components/Form";
+import TodoContext from "./components/TodoProvider/TodoContext";
+import { TodoGroup } from "./components/TodoGroup/TodoGroup";
+import { EmptyState } from "./components/EmptyState";
 
 function App() {
+  const {
+    todos,
+    createItem,
+    updateItem,
+    closeDialog,
+    openDialog,
+    showDialog,
+    selectedTodo,
+  } = use(TodoContext);
+
+  const onSubmit = (formData) => {
+    const description = formData.get("description");
+
+    if (selectedTodo) {
+      updateItem(selectedTodo.id, description);
+    } else {
+      createItem(description);
+    }
+
+    closeDialog();
+  };
 
   return (
     <main>
@@ -61,27 +44,28 @@ function App() {
           </Heading>
         </Header>
         <ChecklistsWrapper>
-          <SubHeading>Para estudar</SubHeading>
-          <ToDoList>
-            {todos.map(function (t) {
-              return <ToDoItem key={t.id} item={t} />
-            })}
-          </ToDoList>
-          <SubHeading>Concluído</SubHeading>
-          <ToDoList>
-            {completed.map(function (t) {
-              return <ToDoItem key={t.id} item={t} />
-            })}
-          </ToDoList>
+          <TodoGroup
+            heading={"Para estudar"}
+            items={todos.filter((item) => !item.completed)}
+          >
+            {todos.length === 0 && <EmptyState />}
+          </TodoGroup>
+          <TodoGroup
+            heading={"Concluído"}
+            items={todos.filter((item) => item.completed)}
+          />
           <Footer>
-            <FabButton>
+            <Dialog isOpen={showDialog} onClose={closeDialog}>
+              <Form onSubmit={onSubmit} />
+            </Dialog>
+            <FabButton onClick={() => openDialog()}>
               <IconPlus />
             </FabButton>
           </Footer>
         </ChecklistsWrapper>
       </Container>
     </main>
-  )
+  );
 }
 
-export default App
+export default App;

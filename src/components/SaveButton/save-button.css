@@ -1,0 +1,22 @@
+.save-button {
+    background-color: #877EED;
+    border-radius: 24px;
+    border: none;
+    color: #FFF;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 12px;
+    line-height: 150%;
+}
+
+.save-button:hover {
+    cursor: pointer;
+    background-color: #544ACB;
+}
+
+.save-button-wrapper {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+}
